@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium, futuristic, and high-performance stylish nickname generator. Instantly create gaming, VIP, and aesthetic fonts for PUBG, Free Fire, Instagram, and Discord.">
+    <meta name="author" content="cartoon ladki">
+    
+    <!-- Open Graph / Social Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Stylish Nickname Generator Pro">
+    <meta property="og:description" content="Generate cool, aesthetic, and gaming usernames with advanced Unicode fonts and symbols. Developed by cartoon ladki.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <title>Stylish Nickname Generator Pro | Premium Font Utility</title>
+    
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for robust UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#08070d',
+                        darkCard: 'rgba(20, 18, 33, 0.7)',
+                        neonBlue: '#3b82f6',
+                        neonPurple: '#a855f7',
+                        neonCyan: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Premium CSS & Glowing FX */
+        :root {
+            --bg-main: #08070d;
+            --bg-card: rgba(18, 16, 30, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --neon-blue: #3b82f6;
+            --neon-purple: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        .light {
+            --bg-main: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background glow points */
+        .ambient-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism card template */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .glass-panel:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(168, 85, 247, 0.1);
+        }
+
+        /* Text Gradients */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #a855f7 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(168, 85, 247, 0.7);
+        }
+
+        /* Animated Loading Progress */
+        @keyframes loadingSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loader-ring {
+            animation: loadingSpin 1.5s linear infinite;
+        }
+
+        /* Neon Border Pulse */
+        .neon-pulse {
+            animation: pulseGlow 2.5s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 5px rgba(59, 130, 246, 0.2), 0 0 10px rgba(59, 130, 246, 0.1);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), 0 0 30px rgba(168, 85, 247, 0.2);
+            }
+        }
+
+        /* Custom Audio/Visual click Ripple */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hide Scrollbar helper */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="dark antialiased transition-colors duration-300">
+
+    <!-- AMBIENT BACKGROUND GLOWS -->
+    <div class="ambient-glow top-10 left-10"></div>
+    <div class="ambient-glow top-[40%] right-10"></div>
+    <div class="ambient-glow bottom-10 left-1/3"></div>
+
+    <!-- CINEMATIC LOADING SCREEN -->
+    <div id="loading-screen" class="fixed inset-0 z-50 bg-[#08070d] flex flex-col items-center justify-center transition-opacity duration-1000 ease-out">
+        <div class="relative flex items-center justify-center">
+            <!-- Glowing Rotating Ring -->
+            <div class="loader-ring w-32 h-32 rounded-full border-4 border-t-purple-600 border-r-cyan-400 border-b-blue-500 border-l-transparent"></div>
+            <!-- Center Logo Icon -->
+            <div class="absolute text-3xl text-white font-space font-bold tracking-widest animate-pulse">
+                S★N
+            </div>
+        </div>
+        <div class="mt-8 text-center">
+            <h2 class="text-xl font-space font-bold text-white tracking-wider">STYLISH NICKNAME GENERATOR PRO</h2>
+            <div class="w-48 bg-gray-800 h-1.5 rounded-full mx-auto mt-4 overflow-hidden relative">
+                <div class="absolute h-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 rounded-full animate-[progress_3s_ease-in-out_infinite]" style="width: 70%; animation: loadingProgress 2.5s infinite;"></div>
+            </div>
+            <p class="text-gray-400 text-sm mt-3 font-medium">Loading premium typography engines...</p>
+            <p class="text-xs text-purple-400 font-mono mt-8 tracking-widest uppercase">Developed by cartoon ladki</p>
+        </div>
+    </div>
+
+    <script>
+        // Loading screen sequence
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loading-screen');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 1000);
+            }, 1800);
+        });
+
+        // Custom loading animation style injection
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes loadingProgress {
+                0% { left: -100%; width: 50%; }
+                50% { left: 25%; width: 70%; }
+                100% { left: 100%; width: 50%; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+
+
+    <!-- STICKY HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-white/10 px-4 py-3 lg:px-8 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Logo area -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white font-space font-extrabold shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform">
+                    ⚡
+                </div>
+                <div>
+                    <h1 class="text-lg lg:text-xl font-space font-extrabold tracking-tight text-[var(--text-main)] flex items-center gap-1.5">
+                        SNG <span class="bg-gradient-to-r from-blue-500 to-purple-500 text-white text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-md uppercase">PRO</span>
+                    </h1>
+                    <p class="text-[9px] text-[var(--text-muted)] tracking-wider">BY CARTOON LADKI</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-[var(--text-muted)]">
+                <a href="#generator-section" class="hover:text-[var(--text-main)] transition-colors">Font Generator</a>
+                <a href="#ai-generator" class="hover:text-[var(--text-main)] transition-colors">AI Generator</a>
+                <a href="#symbol-hub" class="hover:text-[var(--text-main)] transition-colors">Symbols</a>
+                <a href="#emoji-combos" class="hover:text-[var(--text-main)] transition-colors">Emoji Decor</a>
+                <a href="#invisible-tool" class="hover:text-[var(--text-main)] transition-colors">Invisible Name</a>
+                <a href="#favorites-section" class="hover:text-[var(--text-main)] relative transition-colors">
+                    Saved <span id="fav-counter" class="bg-purple-600 text-white text-[9px] px-1.5 py-0.5 rounded-full ml-1 hidden">0</span>
+                </a>
+            </nav>
+
+            <!-- Utility Controls -->
+            <div class="flex items-center gap-3">
+                <!-- Sound Toggle -->
+                <button id="sound-toggle" class="w-10 h-10 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/5 text-[var(--text-muted)] transition-all" title="Toggle UI Sounds">
+                    <i class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/5 text-[var(--text-muted)] transition-all">
+                    <i class="fa-solid fa-moon text-sm block dark:hidden"></i>
+                    <i class="fa-solid fa-sun text-sm hidden dark:block"></i>
+                </button>
+
+                <!-- Open Saved/History Drawer button -->
+                <button id="saved-trigger" class="relative w-10 h-10 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/5 text-[var(--text-muted)] transition-all">
+                    <i class="fa-solid fa-bookmark text-sm"></i>
+                </button>
+
+                <!-- Mobile Hamburger Menu Icon -->
+                <button id="hamburger-menu" class="lg:hidden w-10 h-10 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/5 text-[var(--text-main)] transition-all">
+                    <i class="fa-solid fa-bars-staggered text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- MOBILE DRAWER NAVIGATION MENU (SLIDES FROM LEFT) -->
+    <div id="drawer-menu" class="fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] bg-[#0c0a17]/95 backdrop-blur-2xl border-r border-white/10 p-6 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white text-sm">⚡</div>
+                <span class="font-space font-extrabold text-white">SNG PRO</span>
+            </div>
+            <button id="close-drawer" class="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 hover:bg-white/10 text-white transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="flex flex-col gap-4 text-gray-300 font-medium">
+            <a href="#generator-section" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-font text-purple-400"></i> Font Generator</a>
+            <a href="#ai-generator" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i> AI Generator</a>
+            <a href="#symbol-hub" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-icons text-blue-400"></i> Symbol Hub</a>
+            <a href="#emoji-combos" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-face-smile text-pink-400"></i> Emoji Combos</a>
+            <a href="#invisible-tool" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-ghost text-gray-400"></i> Invisible Character</a>
+            <hr class="border-white/10 my-2">
+            <a href="#about-section" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-circle-info text-blue-400"></i> About SNG Pro</a>
+            <a href="#faq-section" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-circle-question text-teal-400"></i> FAQ Guide</a>
+            <a href="#contact-section" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"><i class="fa-solid fa-envelope text-purple-400"></i> Contact Developer</a>
+        </nav>
+
+        <div class="absolute bottom-6 left-6 right-6 text-center">
+            <p class="text-xs text-gray-500">Developed with ❤️ by</p>
+            <p class="text-sm font-semibold text-purple-400 mt-1">cartoon ladki</p>
+        </div>
+    </div>
+    <!-- Drawer backdrop overlay -->
+    <div id="drawer-overlay" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden"></div>
+
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 py-8 lg:py-16">
+
+        <!-- HERO SECTION -->
+        <section class="text-center mb-16 relative">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-48 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+            
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold tracking-wider mb-6 uppercase">
+                <i class="fa-solid fa-fire animate-bounce"></i> Trending Gaming Font Suite
+            </span>
+            
+            <h2 class="text-4xl lg:text-7xl font-space font-extrabold tracking-tight mb-6 max-w-4xl mx-auto leading-tight">
+                Generate <span class="gradient-text">Unlimited Stylish Nicknames</span> Instantly
+            </h2>
+            
+            <p class="text-[var(--text-muted)] text-base lg:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                The ultimate premium utility platform for gaming tags, aesthetic fonts, VIP symbols, and decorated social profiles. Developed by <span class="text-[var(--text-main)] font-semibold underline decoration-purple-500 decoration-2">cartoon ladki</span>.
+            </p>
+
+            <div class="flex justify-center items-center gap-4 flex-wrap">
+                <a href="#generator-section" class="px-8 py-3.5 bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 text-white rounded-xl font-bold hover:scale-[1.02] active:scale-95 shadow-lg shadow-purple-600/30 transition-all">
+                    Launch App
+                </a>
+                <a href="#ai-generator" class="px-8 py-3.5 bg-white/5 border border-white/10 text-[var(--text-main)] rounded-xl font-bold hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> AI Smart Generate
+                </a>
+            </div>
+        </section>
+
+
+        <!-- CORE GENERATOR SUITE -->
+        <section id="generator-section" class="scroll-mt-24 mb-16">
+            <div class="glass-panel rounded-3xl p-6 lg:p-10 neon-pulse">
+                
+                <!-- Main Inputs Panel -->
+                <div class="flex flex-col gap-6">
+                    <div class="flex items-center justify-between">
+                        <label for="nickname-input" class="text-base lg:text-lg font-space font-bold text-[var(--text-main)] flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span> Type Your Text Below
+                        </label>
+                        <div class="text-xs text-[var(--text-muted)] font-mono">
+                            Characters: <span id="char-counter" class="text-[var(--text-main)] font-bold">0</span>/25
+                        </div>
+                    </div>
+
+                    <!-- Glowing Input Box -->
+                    <div class="relative">
+                        <input type="text" id="nickname-input" placeholder="e.g. Creator, Legend, Shadow, Queen" maxlength="25"
+                            class="w-full bg-[#0a0814]/80 text-[var(--text-main)] placeholder-slate-500 font-medium text-lg lg:text-2xl px-6 py-5 rounded-2xl border border-white/10 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all">
+                        <button id="clear-input-btn" class="absolute right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                            <i class="fa-solid fa-circle-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Input Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex gap-2">
+                            <button id="random-word-btn" class="px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs lg:text-sm font-bold text-[var(--text-main)] transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-dice text-cyan-400"></i> Get Random Base Word
+                            </button>
+                            <button id="paste-btn" class="px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs lg:text-sm font-bold text-[var(--text-main)] transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard text-purple-400"></i> Paste Text
+                            </button>
+                        </div>
+                        <div>
+                            <span class="text-xs text-[var(--text-muted)]">Instant real-time update engine enabled.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-white/10 my-8">
+
+                <!-- Categories & Filter Tabs -->
+                <div class="flex items-center justify-between gap-4 flex-wrap mb-6">
+                    <h3 class="font-space font-bold text-lg text-[var(--text-main)]">Stylish Font Outputs</h3>
+                    <div class="flex gap-2 bg-[#0c0a17]/80 p-1 rounded-xl border border-white/10 overflow-x-auto no-scrollbar max-w-full">
+                        <button class="filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-purple-600 text-white" data-filter="all">All Styles</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-filter="gaming">Gaming</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-filter="royal">Royal</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-filter="cute">Cute</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-filter="aesthetic">Aesthetic</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-filter="hacker">Hacker</button>
+                    </div>
+                </div>
+
+                <!-- Font Output Cards Grid -->
+                <div id="fonts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Cards will be populated dynamically via JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- AI RANDOM NICKNAME GENERATOR -->
+        <section id="ai-generator" class="scroll-mt-24 mb-16">
+            <div class="glass-panel rounded-3xl p-6 lg:p-10 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold font-mono uppercase text-purple-400 tracking-widest"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Custom Algorithm Engine</span>
+                    <h3 class="text-2xl lg:text-4xl font-space font-extrabold text-[var(--text-main)] mt-2 mb-4">Smart AI Username Generator</h3>
+                    <p class="text-[var(--text-muted)] text-sm mb-8 leading-relaxed">Let SNG Pro auto-mix raw Unicode elements, aesthetic gaming tags, character roles, and fancy layouts to build you an entirely unique identity.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-2">Select Category</label>
+                            <select id="ai-category" class="w-full bg-[#0a0814]/80 text-[var(--text-main)] text-sm rounded-xl px-4 py-3 border border-white/10 focus:outline-none focus:border-purple-500">
+                                <option value="gaming">Gaming & Esports</option>
+                                <option value="royal">Royal / VIP Prestige</option>
+                                <option value="cute">Cute & Aesthetic</option>
+                                <option value="hacker">Hacker / Leet Cyber</option>
+                                <option value="anime">Anime Otaku Mode</option>
+                                <option value="boys">Boys Extreme</option>
+                                <option value="girls">Girls Glamour</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-2">Prefix Decoration</label>
+                            <select id="ai-prefix" class="w-full bg-[#0a0814]/80 text-[var(--text-main)] text-sm rounded-xl px-4 py-3 border border-white/10 focus:outline-none focus:border-purple-500">
+                                <option value="yes">Include Symbol Prefixes</option>
+                                <option value="no">No Symbols (Clean)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-2">Style Aura</label>
+                            <select id="ai-aura" class="w-full bg-[#0a0814]/80 text-[var(--text-main)] text-sm rounded-xl px-4 py-3 border border-white/10 focus:outline-none focus:border-purple-500">
+                                <option value="gothic">Gothic / Dark</option>
+                                <option value="bubble">Bubble / Circle</option>
+                                <option value="bold">Bold Prestige</option>
+                                <option value="italic">Elegant Slant</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+                        <button id="generate-ai-btn" class="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:scale-[1.02] active:scale-95 text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-gears animate-spin"></i> Generate Custom AI Nicknames
+                        </button>
+                    </div>
+
+                    <!-- AI Results List -->
+                    <div id="ai-results-panel" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 hidden">
+                        <!-- Instantly populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMPREHENSIVE SYMBOL KEYBOARD -->
+        <section id="symbol-hub" class="scroll-mt-24 mb-16">
+            <div class="glass-panel rounded-3xl p-6 lg:p-10">
+                <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                    <div>
+                        <h3 class="text-xl lg:text-2xl font-space font-extrabold text-[var(--text-main)]">Rare Unicode Symbol Keyboard</h3>
+                        <p class="text-xs text-[var(--text-muted)] mt-1">Single-tap to immediately copy or append to your main editor.</p>
+                    </div>
+                    <div class="flex gap-2 bg-[#0c0a17]/80 p-1 rounded-xl border border-white/10 overflow-x-auto no-scrollbar max-w-full">
+                        <button class="symbol-tab px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-purple-600 text-white" data-sym-cat="all">All Symbols</button>
+                        <button class="symbol-tab px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-sym-cat="crowns">Crowns & Royal</button>
+                        <button class="symbol-tab px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-sym-cat="weapons">Weapons & Fire</button>
+                        <button class="symbol-tab px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-sym-cat="japanese">Japanese / Asian</button>
+                        <button class="symbol-tab px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]" data-sym-cat="stars">Stars & Wings</button>
+                    </div>
+                </div>
+
+                <!-- Symbols Grid Container -->
+                <div id="symbols-container" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- Appended Dynamically -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- EMOJI COMBINATIONS -->
+        <section id="emoji-combos" class="scroll-mt-24 mb-16">
+            <div class="glass-panel rounded-3xl p-6 lg:p-10">
+                <div class="mb-6">
+                    <h3 class="text-xl lg:text-2xl font-space font-extrabold text-[var(--text-main)]">Emoji Combinations</h3>
+                    <p class="text-xs text-[var(--text-muted)] mt-1">Hand-picked aesthetic emoji themes for bios, gaming profiles, and channels.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="emoji-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INVISIBLE CHARACTER TOOL -->
+        <section id="invisible-tool" class="scroll-mt-24 mb-16">
+            <div class="glass-panel rounded-3xl p-6 lg:p-10 relative overflow-hidden">
+                <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold font-mono uppercase text-blue-400 tracking-widest"><i class="fa-solid fa-ghost mr-1.5"></i> Special Unicode Space</span>
+                    <h3 class="text-2xl lg:text-4xl font-space font-extrabold text-[var(--text-main)] mt-2 mb-4">Invisible Character Generator</h3>
+                    <p class="text-[var(--text-muted)] text-sm mb-6 leading-relaxed">
+                        Need a completely blank name for Free Fire, PUBG, BGMI, or Discord? This generator crafts special Hangul Filler (U+3164) and Zero Width Space (U+200B) segments that games recognize as valid but invisible text characters.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 mb-6">
+                        <div class="bg-black/30 p-2 rounded-xl flex items-center gap-2 border border-white/10">
+                            <span class="text-xs text-slate-400 px-2 font-semibold">Blank Space Length</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="adjustBlankCount(-1)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-white font-bold flex items-center justify-center">-</button>
+                                <span id="blank-count-display" class="w-8 text-center text-sm font-bold font-mono">1</span>
+                                <button onclick="adjustBlankCount(1)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-white font-bold flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+
+                        <button id="copy-invisible-btn" class="px-6 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-all hover:scale-[1.02] active:scale-95">
+                            <i class="fa-solid fa-copy"></i> Copy Invisible Character
+                        </button>
+                    </div>
+
+                    <div class="p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                            <i class="fa-solid fa-circle-info text-blue-400"></i> Game status: <span class="text-emerald-400 font-bold">100% Working (Free Fire, PUBG, Discord)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SAVED FAVORITES & HISTORY DRAWER -->
+        <div id="favorites-drawer" class="fixed inset-y-0 right-0 z-50 w-96 max-w-[90vw] bg-[#0c0a17]/95 backdrop-blur-2xl border-l border-white/10 p-6 transform translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex gap-4">
+                    <button id="fav-tab-btn" class="font-space font-extrabold text-white text-lg border-b-2 border-purple-500 pb-1">Saved Names</button>
+                    <button id="history-tab-btn" class="font-space font-extrabold text-gray-400 hover:text-white text-lg pb-1">History</button>
+                </div>
+                <button id="close-favs" class="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 hover:bg-white/10 text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Saved Tab View -->
+            <div id="saved-view" class="h-[calc(100%-80px)] flex flex-col">
+                <div id="favs-list-container" class="flex-1 overflow-y-auto space-y-3 pr-2">
+                    <!-- Saved list cards go here -->
+                </div>
+                <div class="pt-4 border-t border-white/10 flex justify-between gap-3">
+                    <button id="clear-favs-btn" class="flex-1 py-3 text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl hover:bg-rose-500/25 transition-all">Clear All Favorites</button>
+                    <button id="export-favs-btn" class="px-4 py-3 text-xs font-bold text-white bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all" title="Export to Clipboard"><i class="fa-solid fa-share-nodes"></i> Copy All</button>
+                </div>
+            </div>
+
+            <!-- History Tab View -->
+            <div id="history-view" class="h-[calc(100%-80px)] flex flex-col hidden">
+                <div id="history-list-container" class="flex-1 overflow-y-auto space-y-3 pr-2">
+                    <!-- History cards go here -->
+                </div>
+                <div class="pt-4 border-t border-white/10">
+                    <button id="clear-history-btn" class="w-full py-3 text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl hover:bg-rose-500/25 transition-all">Clear History Log</button>
+                </div>
+            </div>
+        </div>
+        <!-- Drawer backdrop overlay -->
+        <div id="fav-overlay" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden"></div>
+
+
+        <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
+        <section id="faq-section" class="scroll-mt-24 mb-16">
+            <h3 class="text-2xl lg:text-3xl font-space font-extrabold text-center text-[var(--text-main)] mb-10">Frequently Asked Questions</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div class="glass-panel rounded-2xl p-6">
+                    <h4 class="font-semibold text-[var(--text-main)] mb-2 flex items-center gap-2"><i class="fa-solid fa-gamepad text-purple-400"></i> Will these nicknames work in Free Fire & PUBG?</h4>
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed">Yes! Almost all Unicode text generators and exotic symbols compiled on SNG Pro are compatible with battle royale engines like Free Fire, PUBG Mobile, BGMI, Call of Duty, Apex Legends, and Discord tags.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6">
+                    <h4 class="font-semibold text-[var(--text-main)] mb-2 flex items-center gap-2"><i class="fa-solid fa-pencil text-cyan-400"></i> How do I create my own personalized layout?</h4>
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed">Type your baseline text inside the main input, scroll down to access the Unicode Symbol Keyboard, and select individual elements like wings or crowns. Tap them to copy and stack them into highly unique combinations!</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6">
+                    <h4 class="font-semibold text-[var(--text-main)] mb-2 flex items-center gap-2"><i class="fa-solid fa-ghost text-teal-400"></i> What is the Invisible Character?</h4>
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed">The Invisible Character uses specific Unicode hangul filler spacing sequences which mimic blank gaps. It enables gaming enthusiasts to preserve an completely empty username space that overrides validation checks.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6">
+                    <h4 class="font-semibold text-[var(--text-main)] mb-2 flex items-center gap-2"><i class="fa-solid fa-star text-rose-400"></i> Are these styles free to export?</h4>
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed">Completely! Our application provides unlimited premium character mapping options, customizable layouts, and complete copy operations without ads or micro-subscriptions.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section id="about-section" class="scroll-mt-24 mb-16">
+            <div class="glass-panel rounded-3xl p-8 lg:p-12 max-w-5xl mx-auto text-center relative overflow-hidden">
+                <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 bg-gradient-to-tr from-cyan-500 to-purple-500 rounded-full blur-[90px] opacity-10 pointer-events-none"></div>
+                
+                <h3 class="text-2xl lg:text-3xl font-space font-extrabold text-[var(--text-main)] mb-4">About Stylish Nickname Generator Pro</h3>
+                <p class="text-[var(--text-muted)] text-sm lg:text-base max-w-3xl mx-auto leading-relaxed mb-6">
+                    Stylish Nickname Generator Pro is an advanced digital environment designed for professional content creators, competitive gamers, esports participants, and social organizers seeking premium, customized visual typography styles. Powered by lightweight modern browser rendering protocols, SNG Pro converts basic inputs into beautiful custom character sets instantly.
+                </p>
+                <p class="text-xs text-purple-400 font-mono tracking-widest uppercase">Developed with passion by cartoon ladki</p>
+            </div>
+        </section>
+
+
+        <!-- REALTIME CONTACT SECTION -->
+        <section id="contact-section" class="scroll-mt-24 mb-8">
+            <div class="glass-panel rounded-3xl p-6 lg:p-10 max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-space font-extrabold text-[var(--text-main)]">Contact & Support</h3>
+                    <p class="text-xs text-[var(--text-muted)] mt-1">Have recommendations or custom Unicode style suggestions? Get in touch with us.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Full Name</label>
+                            <input type="text" placeholder="e.g. Cartoon Ladki Support" required class="w-full bg-[#0a0814]/80 text-[var(--text-main)] text-sm rounded-xl px-4 py-3 border border-white/10 focus:outline-none focus:border-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Email Address</label>
+                            <input type="email" placeholder="e.g. support@example.com" required class="w-full bg-[#0a0814]/80 text-[var(--text-main)] text-sm rounded-xl px-4 py-3 border border-white/10 focus:outline-none focus:border-purple-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Message / Feature Requests</label>
+                        <textarea placeholder="Describe custom requests or bug fixes here..." rows="4" required class="w-full bg-[#0a0814]/80 text-[var(--text-main)] text-sm rounded-xl px-4 py-3 border border-white/10 focus:outline-none focus:border-purple-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:scale-[1.01] text-white font-bold rounded-xl text-sm transition-transform">
+                        Send Verified Request
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- GLOBAL FOOTER SECTION -->
+    <footer class="border-t border-white/10 mt-16 bg-[#040307]/90 py-12 px-4 relative z-10 text-[var(--text-muted)]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white font-extrabold text-sm">⚡</div>
+                    <span class="font-space font-extrabold text-white tracking-wider">SNG PRO</span>
+                </div>
+                <p class="text-xs leading-relaxed">
+                    Premium and high-performance digital font toolkit offering elegant design solutions to global mobile and desktop users.
+                </p>
+                <p class="text-xs text-purple-400 font-mono uppercase tracking-widest">Developed by cartoon ladki</p>
+            </div>
+
+            <div>
+                <h4 class="font-space font-bold text-white text-sm mb-4">Core Utilities</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#generator-section" class="hover:text-purple-400 transition-colors">Font Customizer</a></li>
+                    <li><a href="#ai-generator" class="hover:text-purple-400 transition-colors">AI Randomizer</a></li>
+                    <li><a href="#symbol-hub" class="hover:text-purple-400 transition-colors">Unicode Symbols</a></li>
+                    <li><a href="#emoji-combos" class="hover:text-purple-400 transition-colors">Aesthetic Emojis</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-space font-bold text-white text-sm mb-4">Legal Agreements</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-purple-400 transition-colors">Cookie Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-space font-bold text-white text-sm mb-4">Official Channels</h4>
+                <div class="flex gap-3 mb-4">
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white text-sm transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white text-sm transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white text-sm transition-colors"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white text-sm transition-colors"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <p class="text-[10px] leading-relaxed">All generated layouts and names on this web platform are non-trademarked custom configurations.</p>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+            <p>&copy; 2026 SNG PRO. Crafted meticulously under open licensing models.</p>
+            <p>Authored & Designed by <span class="text-purple-400 font-semibold">cartoon ladki</span></p>
+        </div>
+    </footer>
+
+
+    <!-- TOAST NOTIFICATIONS DRAWER -->
+    <div id="toast-wrapper" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+
+    <!-- FLOATING ACTIONS BUTTON -->
+    <div class="fixed bottom-6 left-6 z-40 flex flex-col gap-3">
+        <button id="scroll-top-btn" class="w-12 h-12 rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-lg shadow-purple-600/20 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+
+    <!-- SYSTEM CORE CLIENT ENGINE -->
+    <script>
+        // ----------------- STATE CONTROLLER -----------------
+        const state = {
+            inputText: 'Creator',
+            soundEnabled: true,
+            theme: 'dark',
+            favorites: JSON.parse(localStorage.getItem('sng_favs')) || [],
+            history: JSON.parse(localStorage.getItem('sng_history')) || [],
+            invisibleCount: 1,
+            selectedFontCategory: 'all'
+        };
+
+        // UI Sound Generator using Web Audio API (No files needed)
+        function playInteractionSound(type = 'click') {
+            if (!state.soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1000, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.08);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, ctx.currentTime);
+                    osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.2);
+                } else if (type === 'delete') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                }
+            } catch (e) {
+                // AudioContext occasionally restricted on user gesture restrictions
+            }
+        }
+
+        // ----------------- TOAST WRAPPER SYSTEM -----------------
+        function showToast(message, type = 'success') {
+            const wrapper = document.getElementById('toast-wrapper');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center gap-3 px-5 py-3.5 bg-slate-900 border border-white/10 text-white rounded-xl shadow-2xl pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+            
+            let icon = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+            if (type === 'info') icon = '<i class="fa-solid fa-circle-info text-blue-400"></i>';
+            if (type === 'fav') icon = '<i class="fa-solid fa-heart text-pink-500"></i>';
+            if (type === 'warning') icon = '<i class="fa-solid fa-circle-exclamation text-rose-500"></i>';
+
+            toast.innerHTML = `${icon} <span class="text-xs font-semibold">${message}</span>`;
+            wrapper.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ----------------- UNICODE ALPHABET MAPS -----------------
+        const fontStyles = [
+            {
+                name: "Gothic Black",
+                cat: ["royal", "gaming"],
+                transform: (text) => {
+                    const gothicMap = {
+                        'a':'𝔞','b':'𝔟','c':'𝔠','d':'𝔡','e':'𝔢','f':'𝔣','g':'𝔤','h':'𝔥','i':'𝔦','j':'𝔧','k':'𝔨','l':'𝔩','m':'𝔪','n':'𝔫','o':'𝔬','p':'𝔭','q':'𝔮','r':'𝔯','s':'𝔰','t':'𝔱','u':'𝔲','v':'𝔳','w':'𝔴','x':'𝔵','y':'𝔶','z':'𝔷',
+                        'A':'𝔄','B':'𝔅','C':'ℭ','D':'𝔇','E':'𝔈','F':'𝔉','G':'𝔊','H':'ℌ','I':'ℑ','J':'𝔍','K':'𝔎','L':'𝔏','M':'𝔐','N':'𝔒','O':'𝔒','P':'𝔓','Q':'𝔔','R':'ℜ','S':'𝔖','T':'𝔗','U':'𝔘','V':'𝔙','W':'𝔚','X':'𝔛','Y':'𝔜','Z':'ℨ'
+                    };
+                    return text.split('').map(c => gothicMap[c] || c).join('');
+                }
+            },
+            {
+                name: "Prestige Bubble",
+                cat: ["cute", "aesthetic"],
+                transform: (text) => {
+                    const bubbleMap = {
+                        'a':'ⓐ','b':'ⓑ','c':'ⓒ','d':'ⓓ','e':'ⓔ','f':'ⓕ','g':'ⓖ','h':'ⓗ','i':'ⓘ','j':'ⓙ','k':'ⓚ','l':'ⓛ','m':'ⓜ','n':'ⓝ','o':'ⓞ','p':'ⓟ','q':'ⓠ','r':'ⓡ','s':'ⓢ','t':'ⓣ','u':'ⓤ','v':'ⓥ','w':'ⓦ','x':'ⓧ','y':'ⓨ','z':'ⓩ',
+                        'A':'Ⓐ','B':'Ⓑ','C':'Ⓒ','D':'Ⓓ','E':'Ⓔ','F':'Ⓕ','G':'Ⓖ','H':'Ⓗ','I':'Ⓘ','J':'Ⓙ','K':'Ⓚ','L':'Ⓛ','M':'Ⓜ','N':'Ⓝ','O':'Ⓞ','P':'Ⓟ','Q':'Ⓠ','R':'Ⓡ','S':'Ⓢ','T':'Ⓣ','U':'Ⓤ','V':'Ⓥ','W':'Ⓦ','X':'Ⓧ','Y':'Ⓨ','Z':'Ⓩ'
+                    };
+                    return text.split('').map(c => bubbleMap[c] || c).join('');
+                }
+            },
+            {
+                name: "Cyber Hacker Leet",
+                cat: ["hacker", "gaming"],
+                transform: (text) => {
+                    const leetMap = {
+                        'a':'4','e':'3','i':'1','o':'0','s':'5','t':'7','g':'9','b':'8'
+                    };
+                    return text.toLowerCase().split('').map(c => leetMap[c] || c).join('').toUpperCase();
+                }
+            },
+            {
+                name: "Elegant Cursive",
+                cat: ["aesthetic", "cute"],
+                transform: (text) => {
+                    const cursiveMap = {
+                        'a':'𝒶','b':'𝒷','c':'𝒸','d':'𝒹','e':'𝑒','f':'𝒻','g':'𝑔','h':'𝒽','i':'𝒾','j':'𝒿','k':'𝓀','l':'𝓁','m':'𝓂','n':'𝓃','o':'𝑜','p':'𝓅','q':'𝓆','r':'𝓇','s':'𝓈','t':'𝓉','u':'𝓊','v':'𝓋','w':'𝓌','x':'𝓍','y':'𝓎','z':'𝓏',
+                        'A':'𝒜','B':'ℬ','C':'𝒞','D':'𝒟','E':'ℰ','F':'ℱ','G':'𝒢','H':'ℋ','I':'ℐ','J':'𝒥','K':'𝒦','L':'ℒ','M':'ℳ','N':'𝒩','O':'𝒪','P':'𝓅','Q':'𝒬','R':'ℛ','S':'𝒮','T':'𝒯','U':'𝒰','V':'𝒱','W':'𝒲','X':'𝒳','Y':'𝒴','Z':'𝒵'
+                    };
+                    return text.split('').map(c => cursiveMap[c] || c).join('');
+                }
+            },
+            {
+                name: "Military Bracket",
+                cat: ["gaming"],
+                transform: (text) => `[xX] ${text.toUpperCase()} [Xx]`
+            },
+            {
+                name: "Slashed Ghost",
+                cat: ["aesthetic", "hacker"],
+                transform: (text) => text.split('').map(c => c + '̷').join('')
+            },
+            {
+                name: "Japanese Katana",
+                cat: ["gaming", "royal"],
+                transform: (text) => `〆${text.toUpperCase()}々`
+            },
+            {
+                name: "Tiny Capitals",
+                cat: ["aesthetic", "cute"],
+                transform: (text) => {
+                    const smallCaps = {
+                        'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ғ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ','k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ','u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'
+                    };
+                    return text.toLowerCase().split('').map(c => smallCaps[c] || c).join('');
+                }
+            },
+            {
+                name: "Gothic Bold",
+                cat: ["royal"],
+                transform: (text) => {
+                    const gothicBoldMap = {
+                        'a':'𝖆','b':'𝖇','c':'𝖈','d':'𝖉','e':'𝖊','f':'𝖋','g':'𝖌','h':'𝖍','i':'𝖎','j':'𝖏','k':'𝖐','l':'𝖑','m':'𝖒','n':'𝖓','o':'𝖔','p':'𝖕','q':'𝖖','r':'𝖗','s':'𝖘','t':'𝖙','u':'𝖚','v':'𝖛','w':'𝖜','x':'𝖝','y':'𝖞','z':'𝖟',
+                        'A':'𝕬','B':'𝕭','C':'𝕮','D':'𝕯','E':'𝕰','F':'𝕱','G':'𝕲','H':'𝕳','I':'𝕴','J':'𝕵','K':'𝕶','L':'𝕷','M':'𝕸','N':'𝕹','O':'𝕺','P':'𝕻','Q':'𝕼','R':'𝕽','S':'𝕾','T':'𝕿','U':'𝕿','V':'𝕿','W':'𝕿','X':'𝕿','Y':'𝕿','Z':'𝕿'
+                    };
+                    return text.split('').map(c => gothicBoldMap[c] || c).join('');
+                }
+            },
+            {
+                name: "Square Block",
+                cat: ["gaming", "hacker"],
+                transform: (text) => {
+                    const squareMap = {
+                        'a':'🄰','b':'🄱','c':'🄲','d':'🄳','e':'🄴','f':'🄵','g':'🄶','h':'🄷','i':'🄸','j':'🄹','k':'🄺','l':'🄻','m':'🄼','n':'🄽','o':'🄾','p':'🄿','q':'🄲','r':'🅁','s':'🅂','t':'🅃','u':'🅄','v':'🅅','w':'🅆','x':'🅇','y':'🅈','z':'🅉',
+                        'A':'🄰','B':'🄱','C':'🄲','D':'🄳','E':'🄴','F':'🄵','G':'🄶','H':'🄷','I':'🄸','J':'🄹','K':'🄺','L':'🄻','M':'🄼','N':'🄽','O':'🄾','P':'🄿','Q':'🄲','R':'🅁','S':'🅂','T':'🅃','U':'🅄','V':'🅅','W':'🅆','X':'🅇','Y':'🅈','Z':'🅉'
+                    };
+                    return text.split('').map(c => squareMap[c] || c).join('');
+                }
+            },
+            {
+                name: "Aesthetic Underline",
+                cat: ["cute", "aesthetic"],
+                transform: (text) => text.split('').map(c => c + '̲').join('')
+            },
+            {
+                name: "VIP Crown Prestige",
+                cat: ["royal"],
+                transform: (text) => `👑 ${text.toUpperCase()} 👑`
+            },
+            {
+                name: "Symmetric Sword",
+                cat: ["gaming"],
+                transform: (text) => `⚔️ ${text} ⚔️`
+            },
+            {
+                name: "Gamer Tag 々",
+                cat: ["gaming"],
+                transform: (text) => `꧁ ${text} ꧂`
+            },
+            {
+                name: "Lightning Strike",
+                cat: ["gaming"],
+                transform: (text) => `⚡ ${text.toUpperCase()} ⚡`
+            },
+            {
+                name: "Rose Aesthetic",
+                cat: ["cute", "aesthetic"],
+                transform: (text) => `✿ ${text} ✿`
+            }
+        ];
+
+
+        // ----------------- SYMBOLS COLLECTION -----------------
+        const symbolsList = [
+            { char: "👑", cat: "crowns" }, { char: "♛", cat: "crowns" }, { char: "♕", cat: "crowns" }, { char: "𓋹", cat: "crowns" }, { char: "亗", cat: "crowns" },
+            { char: "⚔️", cat: "weapons" }, { char: "☠️", cat: "weapons" }, { char: "🔫", cat: "weapons" }, { char: "〆", cat: "weapons" }, { char: "🔥", cat: "weapons" },
+            { char: "彡", cat: "japanese" }, { char: "々", cat: "japanese" }, { char: "ツ", cat: "japanese" }, { char: "ゞ", cat: "japanese" }, { char: "私", cat: "japanese" },
+            { char: "★", cat: "stars" }, { char: "☆", cat: "stars" }, { char: "✦", cat: "stars" }, { char: "✧", cat: "stars" }, { char: "꧁", cat: "stars" }, { char: "꧂", cat: "stars" },
+            { char: "💖", cat: "cute" }, { char: "✿", cat: "cute" }, { char: "⚡", cat: "weapons" }, { char: "❄️", cat: "stars" }, { char: "☯️", cat: "japanese" }
+        ];
+
+
+        // ----------------- EMOJI COMBOS COLLECTION -----------------
+        const emojiCombos = [
+            { display: "☠️🔥 Dark Fire", value: "☠️ [Name] 🔥" },
+            { display: "👑🌸 Royal Flower", value: "👑 [Name] 🌸" },
+            { display: "⚡👾 Arcade God", value: "⚡ [Name] 👾" },
+            { display: "🌸🍦 Peach Aesthetic", value: "🌸 [Name] 🍦" },
+            { display: "🌙✨ Moonlight", value: "🌙 [Name] ✨" },
+            { display: "🩸🥀 Fallen Angel", value: "🩸 [Name] 🥀" },
+            { display: "⛩️🦊 Kyoto Kitsune", value: "⛩️ [Name] 🦊" },
+            { display: "🧸🍼 Baby Aesthetic", value: "🧸 [Name] 🍼" }
+        ];
+
+
+        // ----------------- DATASETS FOR RANDOM AI -----------------
+        const baseAdjectives = ["Shadow", "Luna", "Alpha", "Gamer", "Cyber", "Royal", "Aesthetic", "Toxic", "Ghost", "Zen", "Phoenix", "Fallen"];
+        const baseNouns = ["Hunter", "Slayer", "Queen", "Knight", "Dragon", "Viper", "Zeus", "Kira", "Ninja", "Reaper", "Wolf", "Goku"];
+
+
+        // ----------------- CORE LOGIC OPERATIONS -----------------
+
+        // Live Generate Output Cards
+        function renderFontGrid() {
+            const grid = document.getElementById('fonts-grid');
+            grid.innerHTML = '';
+
+            const activeTab = state.selectedFontCategory;
+            const textToFormat = state.inputText.trim() || 'Creator';
+
+            const filteredStyles = fontStyles.filter(style => {
+                if (activeTab === 'all') return true;
+                return style.cat.includes(activeTab);
+            });
+
+            filteredStyles.forEach((style, index) => {
+                const formatted = style.transform(textToFormat);
+                const isFav = state.favorites.includes(formatted);
+
+                const card = document.createElement('div');
+                card.className = 'glass-panel p-5 rounded-2xl flex flex-col justify-between gap-4 border border-white/5 bg-slate-900/40 relative group';
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)]">${style.name}</span>
+                            <span class="text-[9px] bg-purple-500/10 text-purple-400 font-bold px-2 py-0.5 rounded-full uppercase">${style.cat[0]}</span>
+                        </div>
+                        <p class="text-lg font-space font-semibold text-[var(--text-main)] select-all truncate">${formatted}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 border-t border-white/5 pt-3 mt-1">
+                        <button onclick="toggleFavorite('${formatted}')" class="w-9 h-9 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/5 transition-all">
+                            <i class="${isFav ? 'fa-solid fa-heart text-pink-500' : 'fa-regular fa-heart text-slate-400'} text-xs"></i>
+                        </button>
+                        <div class="flex gap-2">
+                            <button onclick="shareText('${formatted}')" class="w-9 h-9 rounded-lg flex items-center justify-center border border-white/10 hover:bg-white/5 text-slate-400 hover:text-white transition-all" title="Share">
+                                <i class="fa-solid fa-share-nodes text-xs"></i>
+                            </button>
+                            <button onclick="copyToClipboard('${formatted}')" class="px-4 py-1.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs font-bold rounded-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Clipboards helper
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                playInteractionSound('success');
+                showToast(`Copied: "${text}"`);
+                
+                // Add to history
+                if (!state.history.includes(text)) {
+                    state.history.unshift(text);
+                    if (state.history.length > 50) state.history.pop();
+                    localStorage.setItem('sng_history', JSON.stringify(state.history));
+                    renderHistory();
+                }
+            }).catch(() => {
+                showToast("Failed to copy automatically", "warning");
+            });
+        }
+
+        // Toggle Saved Favorites
+        window.toggleFavorite = function(text) {
+            const index = state.favorites.indexOf(text);
+            if (index > -1) {
+                state.favorites.splice(index, 1);
+                showToast("Removed from favorites", "info");
+                playInteractionSound('delete');
+            } else {
+                state.favorites.push(text);
+                showToast("Added to Saved List", "fav");
+                playInteractionSound('success');
+            }
+            localStorage.setItem('sng_favs', JSON.stringify(state.favorites));
+            updateFavCounter();
+            renderFavorites();
+            renderFontGrid();
+        };
+
+        // Render Saved Views
+        function renderFavorites() {
+            const container = document.getElementById('favs-list-container');
+            container.innerHTML = '';
+
+            if (state.favorites.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <i class="fa-solid fa-bookmark text-4xl text-slate-600 mb-3 block"></i>
+                        <p class="text-xs text-slate-400">No saved nicknames found. Tap the heart icons above to add your favorite combinations.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            state.favorites.forEach(fav => {
+                const card = document.createElement('div');
+                card.className = "p-3.5 bg-white/5 border border-white/10 rounded-xl flex items-center justify-between gap-3";
+                card.innerHTML = `
+                    <span class="text-sm font-semibold text-white truncate select-all">${fav}</span>
+                    <div class="flex gap-1">
+                        <button onclick="copyToClipboard('${fav}')" class="w-8 h-8 bg-purple-600/20 hover:bg-purple-600 text-purple-400 hover:text-white rounded-lg flex items-center justify-center text-xs transition-all"><i class="fa-solid fa-copy"></i></button>
+                        <button onclick="toggleFavorite('${fav}')" class="w-8 h-8 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg flex items-center justify-center text-xs transition-all"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render History View
+        function renderHistory() {
+            const container = document.getElementById('history-list-container');
+            container.innerHTML = '';
+
+            if (state.history.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <i class="fa-solid fa-clock-rotate-left text-4xl text-slate-600 mb-3 block"></i>
+                        <p class="text-xs text-slate-400">Your recently generated & copied histories will compile here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            state.history.forEach((hist, index) => {
+                const card = document.createElement('div');
+                card.className = "p-3.5 bg-white/5 border border-white/10 rounded-xl flex items-center justify-between gap-3";
+                card.innerHTML = `
+                    <span class="text-sm text-slate-300 truncate select-all">${hist}</span>
+                    <button onclick="copyToClipboard('${hist}')" class="w-8 h-8 bg-white/5 hover:bg-white/10 text-white rounded-lg flex items-center justify-center text-xs transition-all"><i class="fa-solid fa-copy"></i></button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Share text utility API
+        window.shareText = function(text) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Custom Nickname',
+                    text: `Check out my nickname: ${text}`,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                copyToClipboard(text);
+                showToast("Web share not supported. Copied URL instead!");
+            }
+        };
+
+        // Render Emoji Section
+        function renderEmojiCombos() {
+            const container = document.getElementById('emoji-grid');
+            container.innerHTML = '';
+
+            emojiCombos.forEach(combo => {
+                const textToFormat = state.inputText.trim() || 'Creator';
+                const output = combo.value.replace('[Name]', textToFormat);
+
+                const card = document.createElement('div');
+                card.className = "p-4 glass-panel rounded-2xl flex items-center justify-between gap-3 bg-slate-900/20 border-white/5";
+                card.innerHTML = `
+                    <div class="truncate">
+                        <span class="text-[9px] uppercase font-bold tracking-wider text-slate-500 block">${combo.display}</span>
+                        <span class="text-sm font-semibold text-white select-all truncate block mt-1">${output}</span>
+                    </div>
+                    <button onclick="copyToClipboard('${output}')" class="w-8 h-8 bg-purple-600/10 hover:bg-purple-600 hover:text-white text-purple-400 rounded-lg flex items-center justify-center text-xs transition-all flex-shrink-0">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render symbols
+        function renderSymbolsGrid(category = 'all') {
+            const container = document.getElementById('symbols-container');
+            container.innerHTML = '';
+
+            const filtered = symbolsList.filter(sym => {
+                if (category === 'all') return true;
+                return sym.cat === category;
+            });
+
+            filtered.forEach(sym => {
+                const btn = document.createElement('button');
+                btn.className = "h-11 rounded-lg border border-white/10 hover:border-purple-500 hover:bg-purple-600/10 text-lg flex items-center justify-center text-white transition-all";
+                btn.innerText = sym.char;
+                btn.onclick = () => {
+                    const input = document.getElementById('nickname-input');
+                    if (input.value.length < input.maxLength) {
+                        input.value += sym.char;
+                        input.dispatchEvent(new Event('input'));
+                        playInteractionSound('click');
+                    } else {
+                        showToast("Maximum character limit reached!", "warning");
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+
+        // AI Smart Engine Generator
+        function executeAIGenerator() {
+            playInteractionSound('click');
+            const cat = document.getElementById('ai-category').value;
+            const usePrefix = document.getElementById('ai-prefix').value === 'yes';
+            const styleAura = document.getElementById('ai-aura').value;
+
+            const panel = document.getElementById('ai-results-panel');
+            panel.innerHTML = '';
+            panel.classList.remove('hidden');
+
+            const prefixes = ["⚡", "〆", "々", "亗", "★", "꧁", "꧂", "✿", "👑"];
+            
+            for (let i = 0; i < 4; i++) {
+                const rAdj = baseAdjectives[Math.floor(Math.random() * baseAdjectives.length)];
+                const rNoun = baseNouns[Math.floor(Math.random() * baseNouns.length)];
+                let base = `${rAdj}${rNoun}`;
+
+                // Apply style modifiers
+                if (styleAura === 'gothic') {
+                    base = fontStyles[0].transform(base);
+                } else if (styleAura === 'bubble') {
+                    base = fontStyles[1].transform(base);
+                } else if (styleAura === 'italic') {
+                    base = fontStyles[3].transform(base);
+                }
+
+                // Append Prefix decoration
+                if (usePrefix) {
+                    const rPre = prefixes[Math.floor(Math.random() * prefixes.length)];
+                    const rSuf = prefixes[Math.floor(Math.random() * prefixes.length)];
+                    base = `${rPre} ${base} ${rSuf}`;
+                }
+
+                const card = document.createElement('div');
+                card.className = "p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between gap-4";
+                card.innerHTML = `
+                    <span class="text-sm font-bold text-white select-all truncate">${base}</span>
+                    <button onclick="copyToClipboard('${base}')" class="px-3 py-1.5 bg-purple-600 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 hover:scale-[1.02] active:scale-95 transition-all">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                `;
+                panel.appendChild(card);
+            }
+            showToast("Successfully generated 4 customized AI styles!");
+        }
+
+
+        // Invisible Name Controller adjustments
+        window.adjustBlankCount = function(val) {
+            playInteractionSound('click');
+            state.invisibleCount = Math.max(1, Math.min(10, state.invisibleCount + val));
+            document.getElementById('blank-count-display').innerText = state.invisibleCount;
+        };
+
+
+        // Update global favorites display count
+        function updateFavCounter() {
+            const count = state.favorites.length;
+            const counter = document.getElementById('fav-counter');
+            if (count > 0) {
+                counter.innerText = count;
+                counter.classList.remove('hidden');
+            } else {
+                counter.classList.add('hidden');
+            }
+        }
+
+
+        // ----------------- DOM ATTACHMENTS & ACTIONS -----------------
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const inputEl = document.getElementById('nickname-input');
+            const charCounter = document.getElementById('char-counter');
+
+            // Set initial state from core variables
+            inputEl.value = state.inputText;
+            charCounter.innerText = state.inputText.length;
+
+            // Trigger Dynamic Generator Updates On Keyboard Actions
+            inputEl.addEventListener('input', (e) => {
+                state.inputText = e.target.value;
+                charCounter.innerText = e.target.value.length;
+                renderFontGrid();
+                renderEmojiCombos();
+            });
+
+            // Input Clear Trigger Action
+            document.getElementById('clear-input-btn').addEventListener('click', () => {
+                playInteractionSound('delete');
+                inputEl.value = '';
+                state.inputText = '';
+                charCounter.innerText = 0;
+                renderFontGrid();
+                renderEmojiCombos();
+            });
+
+            // Random Base Word Picker
+            document.getElementById('random-word-btn').addEventListener('click', () => {
+                playInteractionSound('click');
+                const rAdj = baseAdjectives[Math.floor(Math.random() * baseAdjectives.length)];
+                const rNoun = baseNouns[Math.floor(Math.random() * baseNouns.length)];
+                inputEl.value = `${rAdj}${rNoun}`;
+                state.inputText = inputEl.value;
+                charCounter.innerText = inputEl.value.length;
+                renderFontGrid();
+                renderEmojiCombos();
+                showToast("Imported new base word template!");
+            });
+
+            // Keyboard Paste Assist Trigger
+            document.getElementById('paste-btn').addEventListener('click', () => {
+                navigator.clipboard.readText().then(text => {
+                    if (text) {
+                        inputEl.value = text.slice(0, 25);
+                        state.inputText = inputEl.value;
+                        charCounter.innerText = inputEl.value.length;
+                        renderFontGrid();
+                        renderEmojiCombos();
+                        showToast("Successfully pasted text from clipboard!");
+                    }
+                }).catch(() => {
+                    showToast("Paste permission denied. Please paste manually.", "warning");
+                });
+            });
+
+            // Filtering Dynamic Styles Categories
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    playInteractionSound('click');
+                    document.querySelectorAll('.filter-tab').forEach(t => t.className = "filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]");
+                    e.target.className = "filter-tab px-4 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-purple-600 text-white";
+                    state.selectedFontCategory = e.target.dataset.filter;
+                    renderFontGrid();
+                });
+            });
+
+            // Filtering Custom Unicode Symbols Keyboard Tabs
+            document.querySelectorAll('.symbol-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    playInteractionSound('click');
+                    document.querySelectorAll('.symbol-tab').forEach(t => t.className = "symbol-tab px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-[var(--text-muted)] hover:text-[var(--text-main)]");
+                    e.target.className = "symbol-tab px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-purple-600 text-white";
+                    renderSymbolsGrid(e.target.dataset.symCat);
+                });
+            });
+
+            // AI Generate Activation
+            document.getElementById('generate-ai-btn').addEventListener('click', executeAIGenerator);
+
+            // Copy Special Invisible Characters Sequence
+            document.getElementById('copy-invisible-btn').addEventListener('click', () => {
+                // Hangul Filler U+3164 sequence
+                const blankString = "\u3164".repeat(state.invisibleCount);
+                copyToClipboard(blankString);
+            });
+
+            // Theme Toggle Action (Light/Dark Mode switching)
+            const themeBtn = document.getElementById('theme-toggle');
+            themeBtn.addEventListener('click', () => {
+                playInteractionSound('click');
+                const html = document.documentElement;
+                if (html.classList.contains('dark')) {
+                    html.classList.remove('dark');
+                    html.classList.add('light');
+                    state.theme = 'light';
+                } else {
+                    html.classList.remove('light');
+                    html.classList.add('dark');
+                    state.theme = 'dark';
+                }
+            });
+
+            // Sound Toggle Controls
+            const soundBtn = document.getElementById('sound-toggle');
+            soundBtn.addEventListener('click', () => {
+                state.soundEnabled = !state.soundEnabled;
+                soundBtn.innerHTML = state.soundEnabled ? `<i class="fa-solid fa-volume-high text-sm"></i>` : `<i class="fa-solid fa-volume-xmark text-sm"></i>`;
+                showToast(state.soundEnabled ? "Audio Feedbacks Enabled" : "Audio Feedbacks Silenced", "info");
+                playInteractionSound('click');
+            });
+
+            // Hamburger Left Mobile Drawer Overlay Toggles
+            const hamburger = document.getElementById('hamburger-menu');
+            const closeDrawer = document.getElementById('close-drawer');
+            const drawer = document.getElementById('drawer-menu');
+            const overlay = document.getElementById('drawer-overlay');
+
+            hamburger.addEventListener('click', () => {
+                playInteractionSound('click');
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            });
+
+            const hideDrawer = () => {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            };
+
+            closeDrawer.addEventListener('click', hideDrawer);
+            overlay.addEventListener('click', hideDrawer);
+
+            // Saved / History Drawer Controller actions
+            const savedTrigger = document.getElementById('saved-trigger');
+            const favDrawer = document.getElementById('favorites-drawer');
+            const favOverlay = document.getElementById('fav-overlay');
+            const closeFavs = document.getElementById('close-favs');
+
+            savedTrigger.addEventListener('click', () => {
+                playInteractionSound('click');
+                favDrawer.classList.remove('translate-x-full');
+                favOverlay.classList.remove('hidden');
+                renderFavorites();
+                renderHistory();
+            });
+
+            const hideFavDrawer = () => {
+                favDrawer.classList.add('translate-x-full');
+                favOverlay.classList.add('hidden');
+            };
+
+            closeFavs.addEventListener('click', hideFavDrawer);
+            favOverlay.addEventListener('click', hideFavDrawer);
+
+            // Saved vs History Drawer Tab Navigation Toggles
+            const favTabBtn = document.getElementById('fav-tab-btn');
+            const historyTabBtn = document.getElementById('history-tab-btn');
+            const savedView = document.getElementById('saved-view');
+            const historyView = document.getElementById('history-view');
+
+            favTabBtn.addEventListener('click', () => {
+                playInteractionSound('click');
+                favTabBtn.className = "font-space font-extrabold text-white text-lg border-b-2 border-purple-500 pb-1";
+                historyTabBtn.className = "font-space font-extrabold text-gray-400 hover:text-white text-lg pb-1";
+                savedView.classList.remove('hidden');
+                historyView.classList.add('hidden');
+            });
+
+            historyTabBtn.addEventListener('click', () => {
+                playInteractionSound('click');
+                historyTabBtn.className = "font-space font-extrabold text-white text-lg border-b-2 border-purple-500 pb-1";
+                favTabBtn.className = "font-space font-extrabold text-gray-400 hover:text-white text-lg pb-1";
+                historyView.classList.remove('hidden');
+                savedView.classList.add('hidden');
+            });
+
+            // Clear Favorites list logic
+            document.getElementById('clear-favs-btn').addEventListener('click', () => {
+                if (state.favorites.length > 0) {
+                    playInteractionSound('delete');
+                    state.favorites = [];
+                    localStorage.setItem('sng_favs', JSON.stringify(state.favorites));
+                    updateFavCounter();
+                    renderFavorites();
+                    renderFontGrid();
+                    showToast("Favorites catalog cleared!", "warning");
+                }
+            });
+
+            // Export Saved catalog to clipboard
+            document.getElementById('export-favs-btn').addEventListener('click', () => {
+                if (state.favorites.length > 0) {
+                    const compiled = state.favorites.join('\n');
+                    copyToClipboard(compiled);
+                    showToast("Copied all saved items!");
+                }
+            });
+
+            // Clear history items log
+            document.getElementById('clear-history-btn').addEventListener('click', () => {
+                if (state.history.length > 0) {
+                    playInteractionSound('delete');
+                    state.history = [];
+                    localStorage.setItem('sng_history', JSON.stringify(state.history));
+                    renderHistory();
+                    showToast("History log successfully deleted!", "warning");
+                }
+            });
+
+            // Custom Contact submission interception
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                playInteractionSound('success');
+                showToast("Form submission captured successfully!");
+                e.target.reset();
+            });
+
+            // Smooth dynamic float action scrolling utilities
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                playInteractionSound('click');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ----------------- RUNTIME INITIALIZATIONS -----------------
+            renderFontGrid();
+            renderSymbolsGrid('all');
+            renderEmojiCombos();
+            updateFavCounter();
+        });
+    </script>
+</body>
+</html>
